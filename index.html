@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="./css/index.css">
+</head>
+
+
+
+<body class="bg-gray-50 min-h-screen p-6">
+  <div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-6 space-y-6">
+    <h1 class="text-2xl font-semibold text-center">Bài tập về mảng số</h1>
+
+    
+    <section class="space-y-2">
+      <label class="block font-medium">1. Nhập mảng số nguyên (cách nhau bằng dấu phẩy):</label>
+      <div class="flex gap-2 flex-wrap">
+        <input id="soNguyen" type="text" placeholder="Ví dụ: 3, -2, 7, 4, 0" class="flex-1 border rounded px-3 py-2 focus:outline-none focus:ring" />
+        <button id="loadIntArray" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Tải mảng</button>
+      </div>
+      <p class="text-sm text-gray-600">Kết quả hiện mảng: <span id="intArrayDisplay" class="font-mono"></span></p>
+    </section>
+
+    
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">1. Tổng các số dương</h2>
+        <button id="btnTong" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">Tính</button>
+        <p class="mt-2">Kết quả: <span id="ketQua1" class="font-medium"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">2. Đếm số dương</h2>
+        <button id="btnDem" class="w-full bg-indigo-500 text-white py-2 rounded hover:bg-indigo-600">Đếm</button>
+        <p class="mt-2">Kết quả: <span id="ketQua2" class="font-medium"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">3. Số nhỏ nhất trong mảng</h2>
+        <button id="btnMin" class="w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600">Tìm</button>
+        <p class="mt-2">Kết quả: <span id="ketQua3" class="font-medium"></span></p>
+      </div>
+
+     
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">4. Số dương nhỏ nhất</h2>
+        <button id="btnMinDuong" class="w-full bg-teal-500 text-white py-2 rounded hover:bg-teal-600">Tìm</button>
+        <p class="mt-2">Kết quả: <span id="ketQua4" class="font-medium"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">5. Số chẵn cuối cùng</h2>
+        <button id="btnSoChan" class="w-full bg-pink-500 text-white py-2 rounded hover:bg-pink-600">Tìm</button>
+        <p class="mt-2">Kết quả: <span id="ketQua5" class="font-medium"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">6. Đổi chỗ 2 vị trí</h2>
+        <div class="flex gap-2">
+          <input id="swapIdx1" type="number" placeholder="Vị trí 1 (0-based)" class="border rounded px-2 py-1 w-1/2" />
+          <input id="swapIdx2" type="number" placeholder="Vị trí 2 (0-based)" class="border rounded px-2 py-1 w-1/2" />
+        </div>
+        <button id="btnSwap" class="mt-2 w-full bg-gray-700 text-white py-2 rounded hover:bg-black">Đổi</button>
+        <p class="mt-2">Mảng sau đổi: <span id="ketQua6" class="font-mono"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">7. Sắp xếp tăng dần</h2>
+        <button id="btnSapXep" class="w-full bg-blue-400 text-white py-2 rounded hover:bg-blue-500">Sắp xếp</button>
+        <p class="mt-2">Kết quả: <span id="ketQua7" class="font-mono"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100">
+        <h2 class="font-semibold mb-2">8. Số nguyên tố đầu tiên</h2>
+        <button id="btnSNT" class="w-full bg-red-500 text-white py-2 rounded hover:bg-red-600">Tìm</button>
+        <p class="mt-2">Kết quả: <span id="ketQua8" class="font-medium"></span></p>
+      </div>
+
+     
+      <div class="border rounded p-4 bg-gray-100 col-span-full">
+        <h2 class="font-semibold mb-2">9. Nhập mảng số thực &amp; đếm bao nhiêu số nguyên</h2>
+        <div class="flex gap-2 flex-wrap">
+          <input id="realArrayInput" type="text" placeholder="Ví dụ: 1.0, 2.5, -3, 4.0, 5.2" class="flex-1 border rounded px-3 py-2" />
+          <button id="btnDemSoNguyen" class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700">Đếm số nguyên</button>
+        </div>
+        <p class="mt-2">Kết quả: <span id="ketQua9" class="font-medium"></span></p>
+      </div>
+
+      
+      <div class="border rounded p-4 bg-gray-100 col-span-full">
+        <h2 class="font-semibold mb-2">10. So sánh số lượng số dương và số âm</h2>
+        <button id="btnAmDuong" class="w-full bg-violet-500 text-white py-2 rounded hover:bg-violet-600">So sánh</button>
+        <p class="mt-2">Kết quả: <span id="ketQua10" class="font-medium"></span></p>
+      </div>
+    </section>
+
+   
+    <div class="flex flex-wrap gap-3 justify-between mt-4">
+      <button onclick="resetAll()" class="bg-red-500 text-white px-5 py-2 rounded hover:bg-red-600">Xoá hết</button>
+      <div class="text-sm text-gray-600 flex-1">
+        <p><strong>Ghi chú:</strong> Mảng dùng chỉ số 0-based (ví dụ: vị trí đầu là 0). Các ô kết quả tự động cập nhật khi bạn nhấn từng nút.</p>
+      </div>
+    </div>
+
+   
+    <div class="mt-4">
+      <p class="text-sm text-gray-500">Nếu bạn muốn xem mảng hiện tại ở mọi bước, nó luôn hiển thị ở trên phần "Kết quả hiện mảng".</p>
+    </div>
+  </div>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+    <script src="./js/index.js"></script>
+</body>
+</html>
